@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Receiver</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>Message Inbox</h1>
+            <p>Receive messages from your apps and automation tools</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Send Message Section -->
+            <section class="send-section">
+                <h2>Send a Message</h2>
+                <div class="send-form">
+                    <div class="input-group">
+                        <label for="senderName">From:</label>
+                        <input type="text" id="senderName" placeholder="Your name or app">
+                    </div>
+                    <div class="input-group">
+                        <label for="messageContent">Message:</label>
+                        <textarea id="messageContent" rows="4" placeholder="Type your message here..."></textarea>
+                    </div>
+                    <button onclick="sendTestMessage()" class="send-button">Send Message</button>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section class="messages-section">
+                <div class="section-header">
+                    <h2>Recent Messages</h2>
+                    <div class="controls">
+                        <button onclick="loadMessages()" class="refresh-button">Refresh</button>
+                        <span class="auto-refresh">Auto-refresh every 10 seconds</span>
+                    </div>
+                </div>
+                <div id="messagesList" class="messages-list">
+                    <div class="loading-state">Loading messages...</div>
+                </div>
+            </section>
+
+            <!-- Instructions Section -->
+            <section class="instructions">
+                <h2>For Developers</h2>
+                <div class="instruction-cards">
+                    <div class="card">
+                        <h3>Send from Python</h3>
+                        <div class="code-snippet">
+                            import requests<br>
+                            data = {<br>
+                            &nbsp;&nbsp;"content": "Your message",<br>
+                            &nbsp;&nbsp;"sender": "your_app"<br>
+                            }<br>
+                            requests.post("YOUR_URL", json=data)
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Send from JavaScript</h3>
+                        <div class="code-snippet">
+                            fetch("YOUR_URL", {<br>
+                            &nbsp;&nbsp;method: "POST",<br>
+                            &nbsp;&nbsp;body: JSON.stringify({<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;content: "Your message",<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;sender: "your_app"<br>
+                            &nbsp;&nbsp;})<br>
+                            })
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
